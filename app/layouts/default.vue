@@ -24,7 +24,7 @@ const items = ref([
       <!-- Logo Area -->
       <div class="d-flex align-center pa-6">
         <v-avatar color="primary" size="40" rounded="lg" class="mr-3">
-          <v-icon icon="mdi-shield-crown" color="white" size="24"></v-icon>
+          <v-icon icon="mdi-shield-crown" color="white" size="24"/>
         </v-avatar>
         <div>
           <div class="text-h6 font-weight-bold text-primary" style="line-height: 1.2">Admin<span class="text-grey-darken-1">Panel</span></div>
@@ -43,22 +43,22 @@ const items = ref([
                color="primary"
                class="mb-1"
             >
-               <template v-slot:prepend>
-                  <v-icon :icon="item.icon" size="small" class="mr-3"></v-icon>
+               <template #prepend>
+                  <v-icon :icon="item.icon" size="small" class="mr-3"/>
                </template>
                <v-list-item-title class="font-weight-medium text-body-2">{{ item.title }}</v-list-item-title>
             </v-list-item>
          </v-list>
       </div>
 
-      <template v-slot:append>
+      <template #append>
         <div class="pa-4">
           <v-card variant="flat" color="primary" rounded="lg" class="pa-4 mb-4">
              <div class="d-flex align-start">
-                <v-icon icon="mdi-information text-white" class="mb-2"></v-icon>
-                <v-spacer></v-spacer>
+                <v-icon icon="mdi-information text-white" class="mb-2"/>
+                <v-spacer/>
                 <v-btn icon density="compact" variant="text" color="white" size="small">
-                    <v-icon icon="mdi-close" size="small"></v-icon>
+                    <v-icon icon="mdi-close" size="small"/>
                 </v-btn>
              </div>
              <div class="text-white text-body-2 font-weight-medium mb-1">New Update Available!</div>
@@ -75,7 +75,7 @@ const items = ref([
 
     <!-- App Bar -->
     <v-app-bar flat color="surface" height="72" class="border-b pl-2 pr-4">
-      <v-app-bar-nav-icon @click="drawer = !drawer" color="grey-darken-1"></v-app-bar-nav-icon>
+      <v-app-bar-nav-icon color="grey-darken-1" @click="drawer = !drawer"/>
       
       <v-text-field
         density="compact"
@@ -89,25 +89,25 @@ const items = ref([
         style="max-width: 300px"
         class="ml-2"
         bg-color="grey-lighten-4 border-none"
-      ></v-text-field>
+      />
 
-      <v-spacer></v-spacer>
+      <v-spacer/>
       
       <v-btn icon class="mr-2" color="grey-darken-1">
          <v-badge dot color="error" offset-x="2" offset-y="2">
-            <v-icon icon="mdi-bell-outline"></v-icon>
+            <v-icon icon="mdi-bell-outline"/>
          </v-badge>
       </v-btn>
 
        <v-menu min-width="200px" rounded offset-y>
-        <template v-slot:activator="{ props }">
+        <template #activator="{ props }">
           <v-btn
             icon
             v-bind="props"
             class="ml-1"
           >
             <v-avatar color="primary-lighten-5" size="40">
-              <v-img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="John"></v-img>
+              <v-img src="https://i.pravatar.cc/150?u=a042581f4e29026704d" alt="John"/>
             </v-avatar>
           </v-btn>
         </template>
@@ -117,14 +117,14 @@ const items = ref([
                 prepend-avatar="https://i.pravatar.cc/150?u=a042581f4e29026704d"
                 title="Qhoirul Anwar"
                 subtitle="admin@vuetify.app"
-            ></v-list-item>
+            />
           </v-list>
-          <v-divider></v-divider>
+          <v-divider/>
           <v-list density="compact" nav>
-            <v-list-item prepend-icon="mdi-account-outline" title="Profile" value="profile"></v-list-item>
-            <v-list-item prepend-icon="mdi-cog-outline" title="Settings" value="settings"></v-list-item>
-            <v-divider class="my-2"></v-divider>
-            <v-list-item prepend-icon="mdi-logout" title="Logout" value="logout" color="error"></v-list-item>
+            <v-list-item prepend-icon="mdi-account-outline" title="Profile" value="profile"/>
+            <v-list-item prepend-icon="mdi-cog-outline" title="Settings" value="settings"/>
+            <v-divider class="my-2"/>
+            <v-list-item prepend-icon="mdi-logout" title="Logout" value="logout" color="error"/>
           </v-list>
         </v-card>
       </v-menu>
