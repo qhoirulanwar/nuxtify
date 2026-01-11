@@ -2,6 +2,8 @@
   <v-btn
     v-bind="$attrs"
     class="text-capitalize"
+    density="compact"
+    rounded="lg"
   >
     <template v-if="prependIcon || $slots.prepend" #prepend>
       <slot name="prepend">

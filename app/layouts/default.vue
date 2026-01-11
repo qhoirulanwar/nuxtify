@@ -1,13 +1,21 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import BaseIcon from '~/components/ui/BaseIcon.vue'
+import BaseTextField from '~/components/ui/BaseTextField.vue';
 
 const drawer = ref(true)
 const items = ref([
   { title: 'Dashboard', icon: 'ic:baseline-dashboard', value: 'dashboard' },
-  { title: 'Customers', icon: 'ic:baseline-people', value: 'users' },
-  { title: 'Orders', icon: 'ic:baseline-shopping-cart', value: 'orders' },
   { title: 'Analytics', icon: 'ic:baseline-bar-chart', value: 'analytics' },
+  { 
+    title: 'Management', 
+    icon: 'ic:baseline-people', 
+    value: 'management',
+    children: [
+      { title: 'Users', value: 'users' },
+      { title: 'Orders', value: 'orders' },
+    ]
+  },
   { title: 'Settings', icon: 'ic:baseline-settings', value: 'settings' },
 ])
 </script>
@@ -36,19 +44,49 @@ const items = ref([
       <div class="px-4 mb-4">
          <div class="text-caption font-weight-bold text-grey-lighten-1 mb-2 text-uppercase ls-1">Menu</div>
          <v-list density="comfortable" nav class="pa-0">
-            <v-list-item
-               v-for="(item, i) in items"
-               :key="i"
-               :value="item.value"
-               rounded="lg"
-               color="primary"
-               class="mb-1"
-            >
-               <template #prepend>
+            <template v-for="(item, i) in items" :key="i">
+              <!-- Menu with children -->
+              <v-list-group v-if="item.children" :value="item.value">
+                <template #activator="{ props }">
+                  <v-list-item
+                    v-bind="props"
+                    rounded="lg"
+                    color="primary"
+                    class="mb-1"
+                  >
+                    <template #prepend>
+                      <BaseIcon :icon="item.icon" size="large" class="mr-3"/>
+                    </template>
+                    <v-list-item-title class="font-weight-medium text-body-2">{{ item.title }}</v-list-item-title>
+                  </v-list-item>
+                </template>
+
+                <v-list-item
+                  v-for="(child, j) in item.children"
+                  :key="j"
+                  :value="child.value"
+                  :title="child.title"
+                  rounded="lg"
+                  color="primary"
+                  class="mb-1 ml-n6 pa-1"
+                >
+                </v-list-item>
+              </v-list-group>
+
+              <!-- Regular menu item -->
+              <v-list-item
+                v-else
+                :value="item.value"
+                rounded="lg"
+                color="primary"
+                class="mb-1"
+              >
+                <template #prepend>
                   <BaseIcon :icon="item.icon" size="large" class="mr-3"/>
-               </template>
-               <v-list-item-title class="font-weight-medium text-body-2">{{ item.title }}</v-list-item-title>
-            </v-list-item>
+                </template>
+                <v-list-item-title class="font-weight-medium text-body-2">{{ item.title }}</v-list-item-title>
+              </v-list-item>
+            </template>
          </v-list>
       </div>
 
@@ -81,7 +119,7 @@ const items = ref([
     <v-app-bar flat color="surface" height="72" class="border-b pl-2 pr-4">
       <v-app-bar-nav-icon color="grey-darken-1" @click="drawer = !drawer"/>
       
-       <v-text-field
+       <BaseTextField
         density="compact"
         variant="outlined"
         label="Search..."
@@ -96,7 +134,7 @@ const items = ref([
         <template #prepend-inner>
           <BaseIcon icon="ic:baseline-search" class="mr-2" color="grey" />
         </template>
-      </v-text-field>
+      </BaseTextField>
 
       <v-spacer/>
       
