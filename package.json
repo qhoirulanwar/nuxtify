@@ -7,20 +7,21 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "eslint:fix": "eslint . --fix"
   },
   "dependencies": {
     "@mdi/font": "^7.4.47",
-    "@nuxt/eslint": "1.12.1",
-    "@nuxt/hints": "1.0.0-alpha.5",
     "@nuxt/icon": "2.2.0",
-    "eslint": "^9.0.0",
     "nuxt": "^4.2.2",
     "vue": "^3.5.26",
+    "vite-plugin-vuetify": "^2.1.2",
+    "vuetify": "^3.11.6",
     "vuetify-nuxt-module": "0.19.2"
   },
   "devDependencies": {
-    "vite-plugin-vuetify": "^2.1.2",
-    "vuetify": "^3.11.6"
+    "@nuxt/eslint": "1.12.1",
+    "@iconify-json/ic": "^1.2.4",
+    "eslint": "^9.0.0"
   }
 }
