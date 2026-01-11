@@ -3,7 +3,7 @@
     <v-card-text class="pa-6">
       <div class="d-flex align-center mb-3">
         <BaseAvatar color="primary" class="mr-3">
-          <BaseIcon icon="mdi-star" color="white" />
+          <BaseIcon icon="ic:baseline-star" color="white" />
         </BaseAvatar>
         <div>
           <div class="text-h6 font-weight-bold text-primary">Pro Plan</div>

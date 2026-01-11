@@ -9,14 +9,14 @@
           v-if="trendColor === 'success'"
           class="d-flex align-center bg-green-lighten-5 px-2 py-1 rounded" 
         >
-          <BaseIcon icon="mdi-arrow-up" color="success" size="x-small" class="mr-1" />
+          <BaseIcon icon="ic:baseline-arrow-upward" color="success" size="x-small" class="mr-1" />
           <span class="text-success text-caption font-weight-bold">{{ trend }}</span>
         </div>
         <div 
           v-else
           class="d-flex align-center bg-red-lighten-5 px-2 py-1 rounded" 
         >
-          <BaseIcon icon="mdi-arrow-down" color="error" size="x-small" class="mr-1" />
+          <BaseIcon icon="ic:baseline-arrow-downward" color="error" size="x-small" class="mr-1" />
           <span class="text-error text-caption font-weight-bold">{{ trend }}</span>
         </div>
       </div>

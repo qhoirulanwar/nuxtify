@@ -3,7 +3,7 @@
     <v-card-title class="d-flex align-center py-4 px-6 border-b">
       <span class="text-h6 font-weight-bold text-grey-darken-3">Recent Orders</span>
       <v-spacer/>
-      <BaseButton variant="outlined" size="small" color="primary" prepend-icon="mdi-download">Export</BaseButton>
+      <BaseButton variant="outlined" size="small" color="primary" prepend-icon="ic:baseline-download">Export</BaseButton>
     </v-card-title>
     
     <BaseTable class="pa-2">
@@ -37,7 +37,7 @@
           </td>
           <td class="text-right">
             <BaseButton variant="text" density="compact" color="grey" icon>
-              <v-icon>mdi-dots-vertical</v-icon>
+              <BaseIcon icon="ic:baseline-more-vert" />
             </BaseButton>
           </td>
         </tr>
@@ -52,6 +52,7 @@ import BaseButton from '~/components/ui/BaseButton.vue'
 import BaseTable from '~/components/ui/BaseTable.vue'
 import BaseChip from '~/components/ui/BaseChip.vue'
 import BaseAvatar from '~/components/ui/BaseAvatar.vue'
+import BaseIcon from '~/components/ui/BaseIcon.vue'
 
 const recentOrders = [
   { id: '#ORD-7741', customer: 'John Doe', amount: '$120.50', date: 'Oct 24, 2025', status: 'Completed', color: 'success' },

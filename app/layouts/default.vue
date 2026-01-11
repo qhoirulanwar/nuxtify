@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import BaseIcon from '~/components/ui/BaseIcon.vue'
 
 const drawer = ref(true)
 const items = ref([
-  { title: 'Dashboard', icon: 'mdi-view-dashboard-outline', value: 'dashboard' },
-  { title: 'Customers', icon: 'mdi-account-group-outline', value: 'users' },
-  { title: 'Orders', icon: 'mdi-cart-outline', value: 'orders' },
-  { title: 'Analytics', icon: 'mdi-chart-timeline-variant', value: 'analytics' },
-  { title: 'Settings', icon: 'mdi-cog-outline', value: 'settings' },
+  { title: 'Dashboard', icon: 'ic:baseline-dashboard', value: 'dashboard' },
+  { title: 'Customers', icon: 'ic:baseline-people', value: 'users' },
+  { title: 'Orders', icon: 'ic:baseline-shopping-cart', value: 'orders' },
+  { title: 'Analytics', icon: 'ic:baseline-bar-chart', value: 'analytics' },
+  { title: 'Settings', icon: 'ic:baseline-settings', value: 'settings' },
 ])
 </script>
 
@@ -24,7 +25,7 @@ const items = ref([
       <!-- Logo Area -->
       <div class="d-flex align-center pa-6">
         <v-avatar color="primary" size="40" rounded="lg" class="mr-3">
-          <v-icon icon="mdi-shield-crown" color="white" size="24"/>
+          <BaseIcon icon="ic:baseline-verified" color="white" size="24"/>
         </v-avatar>
         <div>
           <div class="text-h6 font-weight-bold text-primary" style="line-height: 1.2">Admin<span class="text-grey-darken-1">Panel</span></div>
@@ -44,7 +45,7 @@ const items = ref([
                class="mb-1"
             >
                <template #prepend>
-                  <v-icon :icon="item.icon" size="small" class="mr-3"/>
+                  <BaseIcon :icon="item.icon" size="large" class="mr-3"/>
                </template>
                <v-list-item-title class="font-weight-medium text-body-2">{{ item.title }}</v-list-item-title>
             </v-list-item>
@@ -55,10 +56,10 @@ const items = ref([
         <div class="pa-4">
           <v-card variant="flat" color="primary" rounded="lg" class="pa-4 mb-4">
              <div class="d-flex align-start">
-                <v-icon icon="mdi-information text-white" class="mb-2"/>
+                <BaseIcon icon="ic:baseline-info" color="white" class="mb-2"/>
                 <v-spacer/>
                 <v-btn icon density="compact" variant="text" color="white" size="small">
-                    <v-icon icon="mdi-close" size="small"/>
+                    <BaseIcon icon="ic:baseline-close" size="small"/>
                 </v-btn>
              </div>
              <div class="text-white text-body-2 font-weight-medium mb-1">New Update Available!</div>
@@ -66,7 +67,10 @@ const items = ref([
              <v-btn block color="white" variant="flat" size="small" class="text-primary font-weight-bold">Upgrade</v-btn>
           </v-card>
 
-          <v-btn block color="error" variant="text" prepend-icon="mdi-logout" class="justify-start px-4">
+           <v-btn block color="error" variant="text" class="justify-start px-4">
+            <template #prepend>
+              <BaseIcon icon="ic:baseline-logout" />
+            </template>
             Logout
           </v-btn>
         </div>
@@ -77,11 +81,10 @@ const items = ref([
     <v-app-bar flat color="surface" height="72" class="border-b pl-2 pr-4">
       <v-app-bar-nav-icon color="grey-darken-1" @click="drawer = !drawer"/>
       
-      <v-text-field
+       <v-text-field
         density="compact"
         variant="outlined"
         label="Search..."
-        prepend-inner-icon="mdi-magnify"
         hide-details
         single-line
         rounded="lg"
@@ -89,13 +92,17 @@ const items = ref([
         style="max-width: 300px"
         class="ml-2"
         bg-color="grey-lighten-4 border-none"
-      />
+      >
+        <template #prepend-inner>
+          <BaseIcon icon="ic:baseline-search" class="mr-2" color="grey" />
+        </template>
+      </v-text-field>
 
       <v-spacer/>
       
-      <v-btn icon class="mr-2" color="grey-darken-1">
+       <v-btn icon class="mr-2" color="grey-darken-1">
          <v-badge dot color="error" offset-x="2" offset-y="2">
-            <v-icon icon="mdi-bell-outline"/>
+            <BaseIcon icon="ic:baseline-notifications" size="x-large" />
          </v-badge>
       </v-btn>
 
@@ -120,11 +127,23 @@ const items = ref([
             />
           </v-list>
           <v-divider/>
-          <v-list density="compact" nav>
-            <v-list-item prepend-icon="mdi-account-outline" title="Profile" value="profile"/>
-            <v-list-item prepend-icon="mdi-cog-outline" title="Settings" value="settings"/>
+           <v-list density="compact" nav>
+            <v-list-item title="Profile" value="profile">
+              <template #prepend>
+                <BaseIcon icon="ic:baseline-person-outline" class="mr-3" />
+              </template>
+            </v-list-item>
+            <v-list-item title="Settings" value="settings">
+              <template #prepend>
+                <BaseIcon icon="ic:baseline-settings" class="mr-3" />
+              </template>
+            </v-list-item>
             <v-divider class="my-2"/>
-            <v-list-item prepend-icon="mdi-logout" title="Logout" value="logout" color="error"/>
+            <v-list-item title="Logout" value="logout" color="error">
+              <template #prepend>
+                <BaseIcon icon="ic:baseline-logout" class="mr-3" />
+              </template>
+            </v-list-item>
           </v-list>
         </v-card>
       </v-menu>

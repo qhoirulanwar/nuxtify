@@ -1,11 +1,15 @@
 <template>
-  <v-icon
+  <Icon
     v-bind="$attrs"
+    :name="(icon || name) || ''"
   >
     <slot/>
-  </v-icon>
+  </Icon>
 </template>
 
 <script setup lang="ts">
-// Inherits all attrs
+defineProps<{
+  icon?: string
+  name?: string
+}>()
 </script>
