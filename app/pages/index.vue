@@ -8,7 +8,7 @@ const stats = [
   { 
     title: 'Total Revenue', 
     value: '$432,654', 
-    icon: 'ic:baseline-attach-money', 
+    icon: 'mdi-currency-usd', 
     color: 'primary',
     trend: '+8%',
     trendColor: 'success',
@@ -17,7 +17,7 @@ const stats = [
   { 
     title: 'Users', 
     value: '12,345', 
-    icon: 'ic:baseline-people', 
+    icon: 'mdi-account-group', 
     color: 'info',
     trend: '+12%',
     trendColor: 'success',
@@ -26,7 +26,7 @@ const stats = [
   { 
     title: 'New Orders', 
     value: '452', 
-    icon: 'ic:baseline-shopping-cart', 
+    icon: 'mdi-cart', 
     color: 'warning',
     trend: '-3%',
     trendColor: 'error',
@@ -35,7 +35,7 @@ const stats = [
   { 
     title: 'Support Tickets', 
     value: '12', 
-    icon: 'ic:baseline-confirmation-number', 
+    icon: 'mdi-ticket-confirmation', 
     color: 'secondary',
     trend: '-1%',
     trendColor: 'success',

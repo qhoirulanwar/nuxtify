@@ -5,7 +5,7 @@
     </v-card-title>
     <v-card-text class="pt-4">
       <div class="d-flex align-center mb-6">
-        <BaseIcon icon="ic:baseline-search" color="error" class="mr-3" size="large" />
+        <BaseIcon icon="mdi-magnify" color="error" class="mr-3" size="large" />
         <div class="flex-grow-1">
           <div class="d-flex justify-space-between mb-1">
             <div class="text-body-2 font-weight-bold">Organic Search</div>
@@ -15,7 +15,7 @@
         </div>
       </div>
       <div class="d-flex align-center mb-6">
-        <BaseIcon icon="ic:baseline-people" color="info" class="mr-3" size="large" />
+        <BaseIcon icon="mdi-account-group" color="info" class="mr-3" size="large" />
         <div class="flex-grow-1">
           <div class="d-flex justify-space-between mb-1">
             <div class="text-body-2 font-weight-bold">Social Media</div>
@@ -25,7 +25,7 @@
         </div>
       </div>
       <div class="d-flex align-center">
-        <BaseIcon icon="ic:baseline-link" color="warning" class="mr-3" size="large" />
+        <BaseIcon icon="mdi-link" color="warning" class="mr-3" size="large" />
         <div class="flex-grow-1">
           <div class="d-flex justify-space-between mb-1">
             <div class="text-body-2 font-weight-bold">Referral</div>

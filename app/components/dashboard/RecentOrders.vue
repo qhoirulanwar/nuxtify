@@ -3,7 +3,7 @@
     <v-card-title class="d-flex align-center py-4 px-6 border-b">
       <span class="text-h6 font-weight-bold text-grey-darken-3">Recent Orders</span>
       <v-spacer/>
-      <BaseButton variant="outlined" size="small" color="primary" prepend-icon="ic:baseline-download" rounded="false">Export</BaseButton>
+      <BaseButton variant="outlined" size="small" color="primary" prepend-icon="mdi-download" rounded="false">Export</BaseButton>
     </v-card-title>
     
     <BaseTable class="pa-2">
@@ -37,7 +37,7 @@
           </td>
           <td class="text-right">
             <BaseButton variant="text" density="compact" color="grey" icon>
-              <BaseIcon icon="ic:baseline-more-vert" />
+              <BaseIcon icon="mdi-dots-vertical" />
             </BaseButton>
           </td>
         </tr>
