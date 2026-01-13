@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import { useDisplay } from 'vuetify'
 import BaseIcon from '~/components/ui/BaseIcon.vue'
 import BaseTextField from '~/components/ui/BaseTextField.vue';
+
+const { mobile } = useDisplay()
 
 const drawer = ref(true)
 const rail = ref(false)
@@ -122,7 +125,7 @@ const items = ref([
 
     <!-- App Bar -->
     <v-app-bar flat color="surface" height="72" class="border-b pl-2 pr-4">
-      <v-app-bar-nav-icon color="grey-darken-1" @click="rail = !rail"/>
+      <v-app-bar-nav-icon color="grey-darken-1" @click="mobile ? (drawer = !drawer) : (rail = !rail)"/>
       
        <BaseTextField
         density="compact"

@@ -48,9 +48,8 @@
                 />
               </div>
 
-              <br>
               <!-- Remember Me & Forgot Password -->
-              <!-- <div class="d-flex align-center justify-space-between mb-6">
+              <div class="d-flex align-center justify-space-between mb-6">
                 <v-checkbox
                   v-model="rememberMe"
                   label="Remember me"
@@ -61,7 +60,7 @@
                 <a href="#" class="text-primary text-decoration-none text-body-2 font-weight-medium">
                   Forgot Password?
                 </a>
-              </div> -->
+              </div>
 
               <!-- Login Button -->
               <BaseButton
@@ -85,10 +84,10 @@
               <!-- Social Login Buttons -->
               <!-- <div class="d-flex gap-3 mb-6">
                 <BaseButton
+                  density="comfortable"
                   variant="outlined"
                   color="grey-darken-1"
                   block
-                  @click="handleSocialLogin('google')"
                 >
                   <BaseIcon icon="mdi-google" class="mr-2" />
                   Google
@@ -96,14 +95,14 @@
               </div> -->
 
               <!-- Sign Up Link -->
-              <!-- <div class="text-center">
+              <div class="text-center">
                 <span class="text-body-2 text-medium-emphasis">
                   Don't have an account?
                 </span>
                 <a href="#" class="text-primary text-decoration-none text-body-2 font-weight-medium ml-1">
                   Sign Up
                 </a>
-              </div> -->
+              </div>
             </v-form>
           </BaseCard>
 
@@ -141,9 +140,9 @@
           </div>
           
           <!-- Decorative Elements -->
-          <div class="hero-decoration decoration-1"></div>
-          <div class="hero-decoration decoration-2"></div>
-          <div class="hero-decoration decoration-3"></div>
+          <div class="hero-decoration decoration-1"/>
+          <div class="hero-decoration decoration-2"/>
+          <div class="hero-decoration decoration-3"/>
         </div>
       </v-col>
     </v-row>
@@ -159,7 +158,7 @@ import BaseIcon from '~/components/ui/BaseIcon.vue'
 
 // Use auth layout (no sidebar/app bar)
 definePageMeta({
-  layout: 'auth'
+  layout: 'page'
 })
 
 // Form state
@@ -211,12 +210,6 @@ const handleLogin = async () => {
   } finally {
     loading.value = false
   }
-}
-
-// Handle social login
-const handleSocialLogin = (provider: string) => {
-  console.log('Social login with:', provider)
-  // TODO: Implement social login logic
 }
 </script>
 
